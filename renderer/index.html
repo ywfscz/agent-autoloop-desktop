@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agent Autoloop</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo"></div>
+        <div>
+          <div class="brand-name">Agent Autoloop</div>
+          <div class="brand-sub" id="hubUrlText">连接中…</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="navMenu">
+        <button class="nav-item active" data-tab="overview">
+          <span>总览</span>
+          <span class="nav-pill" id="navRunningPill" hidden>0</span>
+        </button>
+        <button class="nav-item" data-tab="decisions">
+          <span>待拍板</span>
+          <span class="nav-pill warn" id="navPendingPill" hidden>0</span>
+        </button>
+        <button class="nav-item" data-tab="rules">
+          <span>规则管理</span>
+        </button>
+        <button class="nav-item" data-tab="history">
+          <span>轮次历史 &amp; Why</span>
+        </button>
+        <button class="nav-item" data-tab="config">
+          <span>Agent / 通道 / 插件</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="conn-indicator" id="connBadge">
+          <span class="status-dot offline"></span>
+          <span>未连接中台</span>
+        </div>
+        <label class="toggle-row">
+          <input type="checkbox" id="popupToggle" checked />
+          <span>新卡片自动弹窗</span>
+        </label>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">总览</h1>
+          <div class="subtitle" id="pageSub">实时监控后台 Agent 任务与消耗</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary" id="btnEmitModal">发送事件</button>
+          <button class="btn btn-secondary" id="btnTry">试跑闭环 (try)</button>
+          <button class="btn btn-primary" id="btnRefresh">刷新</button>
+        </div>
+      </header>
+
+      <main class="content" id="contentRoot">
+        <!-- 页面内容由 app.js 渲染 -->
+      </main>
+    </div>
+  </div>
+
+  <!-- 轮次时间线 (why) 右侧抽屉 -->
+  <div class="drawer-backdrop" id="whyDrawer" hidden>
+    <div class="drawer">
+      <div class="drawer-header">
+        <div>
+          <h2 id="whyTitle">轮次时间线</h2>
+          <div class="muted" id="whySub"></div>
+        </div>
+        <button class="btn btn-ghost" id="btnCloseWhy">关闭</button>
+      </div>
+      <div class="drawer-body" id="whyBody"></div>
+    </div>
+  </div>
+
+  <!-- 通用模态框 -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">操作</h2>
+        <button class="btn btn-ghost" id="btnCloseModal">关闭</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="app.js"></script>
+</body>
+</html>

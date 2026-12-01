@@ -1,0 +1,13 @@
+{
+  "name": "agent-autoloop-desktop",
+  "version": "1.0.0",
+  "description": "Agent Autoloop 本地可视化桌面端（看板、拍板弹窗、系统托盘、规则与配置管理）",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}
